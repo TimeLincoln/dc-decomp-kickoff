@@ -40,3 +40,9 @@ The entries for this game, filed by step. The index and the rules are in [docs/e
   that lists such functions, and the game's port wrote host versions of the four to read every word.
 - Where it ended: the call rewrite and the test are in; the second stage's load was not played through headless (the game needs a
   played-through first stage to reach it).
+
+### Decomp-based project A: the interpreter decodes every instruction each time it runs one (2026-12-26)
+- State at the start: the port plays; the functions with no C run from the original code in the interpreter, one instruction at a time, decoding it each time.
+- What the port needed: that decode out of the run. Each such function is written ahead of time as C with one call of the interpreter's own `exec` per instruction, the address and word as constants, so the compiler leaves of each call what that instruction does (`scripts/tools/A-port/xlate.py`, `template/port/runtime/sh4.c`).
+- Where it ended: the same behaviour as the interpreter, since the meaning of an instruction is written once. The speed was not measured in a test.
+
